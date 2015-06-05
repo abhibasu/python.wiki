@@ -1,5 +1,7 @@
-Welcome to the python wiki!
+# mysql_etl.py
+We were attempting to export tables out of mysql to Hive and ran into an issue where this particular table had LONGBLOB column type which Sqoop did not care for :). So this is what we did:
+1.Create a new TEXT column
+2. Convert contents of LONGBLOB column into text (utf8), save in new column
+3. Delete old column.
 
 
-
-Goal here is to create a new TEXT column, convert contents of LONGBLOB column, save in new column and delete old column. Our intention was to import these mysql tables into Hive using Sqoop. Sqoop does not like to process LONGBLOB column types.
